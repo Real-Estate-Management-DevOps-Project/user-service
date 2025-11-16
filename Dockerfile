@@ -5,10 +5,10 @@ WORKDIR /src
 COPY go.mod go.sum ./
 
 # Update system packages, install git only for downloading modules, then remove it
-RUN apk update && apk upgrade --no-cache && \
-    apk add --no-cache git && \
+RUN apt-get update && apt-get upgrade -y && \
+    apt-get install -y git && \
     go mod download && \
-    apk del git
+    apt-get remove -y git && apt-get autoremove -y && apt-get clean
 
 # Copy the rest of the source and build a statically linked binary
 COPY . .
