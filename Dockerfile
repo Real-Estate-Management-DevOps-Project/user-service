@@ -16,5 +16,5 @@ RUN CGO_ENABLED=0 GOOS=linux go build -ldflags='-s -w' -o /user-service ./
 
 FROM scratch
 COPY --from=build /user-service /user-service
-EXPOSE 8080
+EXPOSE 3000
 ENTRYPOINT ["/user-service"]
