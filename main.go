@@ -46,6 +46,10 @@ func main() {
 		body := c.Body()
 		headers := c.GetReqHeaders()
 
+		// log
+		log.Printf("Request Body: %s", string(body))
+		log.Printf("Request Headers: %+v", headers)
+
 		return c.JSON(fiber.Map{
 			"body":    string(body),
 			"headers": headers,
