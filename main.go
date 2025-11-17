@@ -30,7 +30,7 @@ func main() {
 		})
 	})
 
-	app.Get("/user/validate", func(c *fiber.Ctx) error {
+	app.Get("/api/user/validate", func(c *fiber.Ctx) error {
 		body := c.Body()
 		headers := c.GetReqHeaders()
 
