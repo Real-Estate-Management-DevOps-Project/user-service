@@ -5,6 +5,7 @@ import (
 	"os"
 
 	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v2/middleware/cors"
 	"github.com/joho/godotenv"
 )
 
@@ -15,6 +16,17 @@ func main() {
 	}
 
 	app := fiber.New()
+
+	// CORS middleware
+	origin := os.Getenv("CORS_ORIGIN")
+	if origin == "" {
+		origin = "https://rs.nirmalsavinda.online"
+	}
+	app.Use(cors.New(cors.Config{
+		AllowOrigins: origin,
+		AllowMethods: "GET,POST,PUT,DELETE,OPTIONS",
+		AllowHeaders: "Authorization,Content-Type",
+	}))
 
 	app.Get("/api/user/me", func(c *fiber.Ctx) error {
 		// Print body
@@ -30,7 +42,7 @@ func main() {
 		})
 	})
 
-	app.Post("/user/validate", func(c *fiber.Ctx) error {
+	app.Post("/api/user/validate", func(c *fiber.Ctx) error {
 		body := c.Body()
 		headers := c.GetReqHeaders()
 
