@@ -30,6 +30,16 @@ func main() {
 		})
 	})
 
+	app.Get("/user/validate", func(c *fiber.Ctx) error {
+		body := c.Body()
+		headers := c.GetReqHeaders()
+
+		return c.JSON(fiber.Map{
+			"body":    string(body),
+			"headers": headers,
+		})
+	})
+
 	port := os.Getenv("PORT")
 	if port == "" {
 		port = "3000"
