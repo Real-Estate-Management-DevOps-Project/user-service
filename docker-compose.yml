@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16
+    container_name: user-service-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: yourpassword
+      POSTGRES_DB: real_estate_users
+    ports:
+      - "7221:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    command: 
+      - "postgres"
+      - "-c"
+      - "log_statement=all"
+
+volumes:
+  postgres_data:
