@@ -1,6 +1,7 @@
 package handler
 
 import (
+	"net/url"
 	"strconv"
 	"user-service/internal/dto"
 	"user-service/internal/middleware"
@@ -65,6 +66,15 @@ func (h *UserHandler) UpdateMe(c *fiber.Ctx) error {
 		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
 			"error": "Invalid request body",
 		})
+	}
+
+	// Validate avatar URL only if provided and non-empty
+	if req.AvatarURL != nil && *req.AvatarURL != "" {
+		if _, err := url.ParseRequestURI(*req.AvatarURL); err != nil {
+			return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+				"error": "Invalid avatar_url: must be a valid URL",
+			})
+		}
 	}
 
 	if err := h.validator.Struct(req); err != nil {

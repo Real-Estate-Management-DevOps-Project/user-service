@@ -10,7 +10,8 @@ import (
 type UpdateUserRequest struct {
 	FullName    *string `json:"full_name" validate:"omitempty,min=2,max=255"`
 	PhoneNumber *string `json:"phone_number" validate:"omitempty"`
-	AvatarURL   *string `json:"avatar_url" validate:"omitempty,url"`
+	// AvatarURL is optional. We validate it manually in the handler only when a non-empty value is provided
+	AvatarURL *string `json:"avatar_url" validate:"omitempty"`
 }
 
 type UpdateProfileRequest struct {
