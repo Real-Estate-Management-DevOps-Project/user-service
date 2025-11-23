@@ -40,6 +40,15 @@ func main() {
 		AllowHeaders: "Authorization,Content-Type,X-Auth-User-Claims",
 	}))
 
+	// Health check endpoint
+	app.Get("/health", func(c *fiber.Ctx) error {
+		return c.JSON(fiber.Map{
+			"status":  "ok",
+			"service": "user-service",
+			"version": "1.0.0",
+		})
+	})
+
 	// Setup routes
 	routes.SetupRoutes(app)
 
