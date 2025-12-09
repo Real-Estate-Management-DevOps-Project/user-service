@@ -39,7 +39,10 @@ func (h *UserHandler) GetMe(c *fiber.Ctx) error {
 	}
 
 	// Log activity
-	go h.service.LogActivity(user.ID, "profile_view", c.IP(), c.Get("User-Agent"), nil)
+	// Log activity
+	go func(ip, ua string) {
+		_ = h.service.LogActivity(user.ID, "profile_view", ip, ua, nil)
+	}(c.IP(), c.Get("User-Agent"))
 
 	return c.JSON(fiber.Map{
 		"success": true,
@@ -90,7 +93,9 @@ func (h *UserHandler) UpdateMe(c *fiber.Ctx) error {
 		})
 	}
 
-	go h.service.LogActivity(user.ID, "profile_update", c.IP(), c.Get("User-Agent"), req)
+	go func(ip, ua string) {
+		_ = h.service.LogActivity(user.ID, "profile_update", ip, ua, req)
+	}(c.IP(), c.Get("User-Agent"))
 
 	return c.JSON(fiber.Map{
 		"success": true,
@@ -153,7 +158,9 @@ func (h *UserHandler) UpdateProfile(c *fiber.Ctx) error {
 		})
 	}
 
-	go h.service.LogActivity(user.ID, "profile_details_update", c.IP(), c.Get("User-Agent"), req)
+	go func(ip, ua string) {
+		_ = h.service.LogActivity(user.ID, "profile_details_update", ip, ua, req)
+	}(c.IP(), c.Get("User-Agent"))
 
 	return c.JSON(fiber.Map{
 		"success": true,
@@ -216,7 +223,9 @@ func (h *UserHandler) UpdateSettings(c *fiber.Ctx) error {
 		})
 	}
 
-	go h.service.LogActivity(user.ID, "settings_update", c.IP(), c.Get("User-Agent"), req)
+	go func(ip, ua string) {
+		_ = h.service.LogActivity(user.ID, "settings_update", ip, ua, req)
+	}(c.IP(), c.Get("User-Agent"))
 
 	return c.JSON(fiber.Map{
 		"success": true,
@@ -341,7 +350,9 @@ func (h *UserHandler) CreateSavedSearch(c *fiber.Ctx) error {
 		})
 	}
 
-	go h.service.LogActivity(user.ID, "saved_search_created", c.IP(), c.Get("User-Agent"), req)
+	go func(ip, ua string) {
+		_ = h.service.LogActivity(user.ID, "saved_search_created", ip, ua, req)
+	}(c.IP(), c.Get("User-Agent"))
 
 	return c.Status(fiber.StatusCreated).JSON(fiber.Map{
 		"success": true,
@@ -419,7 +430,9 @@ func (h *UserHandler) DeleteSavedSearch(c *fiber.Ctx) error {
 		})
 	}
 
-	go h.service.LogActivity(user.ID, "saved_search_deleted", c.IP(), c.Get("User-Agent"), fiber.Map{"search_id": searchID})
+	go func(ip, ua string) {
+		_ = h.service.LogActivity(user.ID, "saved_search_deleted", ip, ua, fiber.Map{"search_id": searchID})
+	}(c.IP(), c.Get("User-Agent"))
 
 	return c.JSON(fiber.Map{
 		"success": true,
