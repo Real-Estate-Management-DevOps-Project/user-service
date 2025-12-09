@@ -26,7 +26,7 @@ func (s *UserService) GetOrCreateUser(claims *dto.UserClaims) (*models.User, err
 	user, err := s.repo.FindByAsgardeoID(claims.Sub)
 	if err == nil {
 		// Update last login
-		s.repo.UpdateLastLogin(user.ID)
+		_ = s.repo.UpdateLastLogin(user.ID)
 		return user, nil
 	}
 
@@ -66,7 +66,9 @@ func (s *UserService) GetOrCreateUser(claims *dto.UserClaims) (*models.User, err
 		Timezone:           "UTC",
 		Currency:           "USD",
 	}
-	s.repo.UpdateSettings(settings)
+	if err := s.repo.UpdateSettings(settings); err != nil {
+		return nil, err
+	}
 
 	// Create empty profile
 	profile := &models.UserProfile{
@@ -74,7 +76,9 @@ func (s *UserService) GetOrCreateUser(claims *dto.UserClaims) (*models.User, err
 		SocialLinks:   "{}",
 		BusinessHours: "{}",
 	}
-	s.repo.UpdateProfile(profile)
+	if err := s.repo.UpdateProfile(profile); err != nil {
+		return nil, err
+	}
 
 	// Reload user with relations
 	return s.repo.FindByID(newUser.ID)
