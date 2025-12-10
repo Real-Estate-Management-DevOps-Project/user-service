@@ -3,6 +3,7 @@ package middleware
 import (
 	"encoding/base64"
 	"encoding/json"
+	"fmt"
 	"strings"
 	"user-service/internal/dto"
 
@@ -11,6 +12,8 @@ import (
 
 func AuthMiddleware() fiber.Handler {
 	return func(c *fiber.Ctx) error {
+		fmt.Printf("Headers: %v\n", c.GetReqHeaders())
+
 		claimsHeader := c.Get("X-Auth-User-Claims")
 		if claimsHeader == "" {
 			return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{
