@@ -7,9 +7,11 @@ import (
 	"user-service/routes"
 
 	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v2/middleware/adaptor"
 	"github.com/gofiber/fiber/v2/middleware/cors"
 	"github.com/gofiber/fiber/v2/middleware/logger"
 	"github.com/gofiber/fiber/v2/middleware/recover"
+	"github.com/prometheus/client_golang/prometheus/promhttp"
 )
 
 func main() {
@@ -48,6 +50,10 @@ func main() {
 			"version": "1.0.0",
 		})
 	})
+
+	// Metrics endpoint
+	app.Get("/metrics", adaptor.HTTPHandler(promhttp.Handler()))
+	app.Get("/metrics/", adaptor.HTTPHandler(promhttp.Handler()))
 
 	// Setup routes
 	routes.SetupRoutes(app)
