@@ -2,12 +2,13 @@ package main
 
 import (
 	"log"
+	"net/http"
+	"os"
 	"user-service/config"
 	"user-service/internal/database"
 	"user-service/routes"
 
 	"github.com/gofiber/fiber/v2"
-	"github.com/gofiber/fiber/v2/middleware/adaptor"
 	"github.com/gofiber/fiber/v2/middleware/cors"
 	"github.com/gofiber/fiber/v2/middleware/logger"
 	"github.com/gofiber/fiber/v2/middleware/recover"
@@ -51,12 +52,22 @@ func main() {
 		})
 	})
 
-	// Metrics endpoint
-	app.Get("/metrics", adaptor.HTTPHandler(promhttp.Handler()))
-	app.Get("/metrics/", adaptor.HTTPHandler(promhttp.Handler()))
-
 	// Setup routes
 	routes.SetupRoutes(app)
+
+	// Get metrics port from environment, default to 9090
+	metricsPort := os.Getenv("METRICS_PORT")
+	if metricsPort == "" {
+		metricsPort = "9090"
+	}
+
+	// Start metrics server on port 9090
+	go func() {
+		log.Printf("Starting metrics server on port %s", metricsPort)
+		if err := http.ListenAndServe(":"+metricsPort, promhttp.Handler()); err != nil {
+			log.Printf("Metrics server error: %v", err)
+		}
+	}()
 
 	// Start server
 	log.Printf("Server starting on port %s", cfg.Port)
