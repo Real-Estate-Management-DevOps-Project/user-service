@@ -360,7 +360,7 @@ UserActivity example:
 - Send a standard `Authorization: Bearer <JWT_TOKEN>` header for protected endpoints. For local testing you can use a placeholder token like `<JWT_TOKEN>`.
 - For saved searches, send `search_query` as a JSON object; server stores it as JSONB.
 - For updates, send only fields you want to change (all update DTO fields are optional).
-- Confirm `CORS_ORIGIN` env var matches your frontend origin (defaults to `https://rs.nirmalsavinda.online`).
+- Confirm `CORS_ORIGIN` env var matches your frontend origin (defaults to `https://realestate.nirmalsavinda.online`).
 
 ---
 
