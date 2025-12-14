@@ -104,6 +104,19 @@ func (h *UserHandler) UpdateMe(c *fiber.Ctx) error {
 	})
 }
 
+func (h *UserHandler) GetUserByID(c *fiber.Ctx) error {
+	idStr := c.Params("id")
+	id, err := uuid.Parse(idStr)
+	if err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{"error": "Invalid ID"})
+	}
+	user, err := h.service.GetUserByID(id)
+	if err != nil {
+		return c.Status(fiber.StatusNotFound).JSON(fiber.Map{"error": "User not found"})
+	}
+	return c.JSON(fiber.Map{"data": user})
+}
+
 // GetProfile - Get current user's detailed profile
 func (h *UserHandler) GetProfile(c *fiber.Ctx) error {
 	claims, err := middleware.GetUserClaims(c)

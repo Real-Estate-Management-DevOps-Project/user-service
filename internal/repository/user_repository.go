@@ -24,6 +24,12 @@ func (r *UserRepository) FindByAsgardeoID(asgardeoID string) (*models.User, erro
 	return &user, err
 }
 
+func (r *UserRepository) GetUserByID(id string) (*models.User, error) {
+	var user models.User
+	err := r.db.Where("id = ?", id).First(&user).Error
+	return &user, err
+}
+
 func (r *UserRepository) FindByID(id uuid.UUID) (*models.User, error) {
 	var user models.User
 	err := r.db.Preload("Settings").Preload("Profile").

@@ -25,6 +25,7 @@ func SetupRoutes(app *fiber.App) {
 	// Public user routes
 	api.Get("/users/search", userHandler.SearchUsers)
 	api.Get("/users/:username", userHandler.GetUserByUsername)
+	api.Get("/users/by-id/:id", userHandler.GetUserByID)
 	api.Get("/users/stats", userHandler.GetStatistics)
 
 	// Protected user routes
